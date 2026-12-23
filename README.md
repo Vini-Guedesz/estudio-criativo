@@ -87,10 +87,10 @@ Abra o Claude Code na pasta do projeto e peça em português, do seu jeito. Exem
 - **Memória entre sessões** com o [ai-memory](https://github.com/akitaonrails/ai-memory): o que foi decidido ontem, a IA sabe hoje.
 - **Entrevistas guiadas** sobre você (`01-sobre-mim/perfil.md`) e sobre a marca (`04-marcas/<marca>/identidade/briefing.md`).
 - **Método de vídeo do zero** em 10 etapas (`06-metodo/`).
-- **Skills do estúdio:** `estudio-video`, `video-referencias`, `motion-narrado`, `animacao-saas`, `ui-para-video`, `som-do-video`, `copy-redes` (gancho, legenda, carrossel, roteiro curto, bio, voz da marca), `redes-sociais` (calendário, plataformas, reaproveitamento, métricas e relatório) e `referencias-e-estilos` (mural de links, fichas de estilo e o pontapé inicial pelas referências).
-- **16 fichas de estilo visual** (`03-referencias/estilos/`): pixel art, neobrutalismo, glassmorfismo, minimalismo suíço, clean tech, Y2K, synthwave, VHS, flat, 3D clay, colagem, risografia, Memphis, tipografia cinética, luxo escuro e doodle.
+- **Skills do estúdio:** `estudio-video`, `video-referencias`, `motion-narrado`, `animacao-saas`, `ui-para-video`, `som-do-video`, `copy-redes` (gancho, legenda, carrossel, roteiro curto, bio, voz da marca), `redes-sociais` (calendário, plataformas, reaproveitamento, métricas e relatório) e `referencias-e-estilos` (mural de links, fichas de estilo e o pontapé inicial pelas referências), `icones-de-marca` (conjunto de ícones, favicon e ícone de app), `brand-kit` (prancha que apresenta a identidade pronta) e `design-de-site` (web design: kit do site e telas de computador e celular). Elas trabalham em corrente: referências → logo → ícones → brand kit → site.
+- **27 fichas de estilo visual** (`03-referencias/estilos/`): pixel art, neobrutalismo, glassmorfismo, minimalismo suíço, clean tech, Y2K, synthwave, VHS, flat, 3D clay, colagem, risografia, Memphis, tipografia cinética, luxo escuro, doodle, art déco, Bauhaus, editorial, cordel, retrô anos 70, orgânico botânico, japandi, mascote retrô, gradiente aurora, punk zine e emblema vintage.
 - **Scripts de som e vídeo:** mixagem a partir dos eventos da animação, nivelamento de efeitos sonoros, batidas da música, separação de voz, legendas, corte de pausas e análise quadro a quadro.
-- **Uma pasta por marca** (`04-marcas/`) com identidade, referências e todas as peças (reels, posts, carrosséis, stories, vídeos), sempre com `rascunhos/` e `final/`. Ferramentas de design detalhadas abaixo.
+- **Uma pasta por marca** (`04-marcas/`) com identidade, referências e todas as peças (reels, posts, carrosséis, stories, vídeos, sites), sempre com `rascunhos/` e `final/`. Ferramentas de design detalhadas abaixo.
 
 ## Marcas e peças (`04-marcas/`)
 
@@ -98,7 +98,7 @@ Tudo de uma marca mora numa pasta só, e toda peça segue o mesmo padrão (detal
 
 ```
 04-marcas/cafe-do-ze/
-├── identidade/      briefing, plataforma (voz), cores e fontes, logo, avatar
+├── identidade/      briefing, plataforma (voz), cores e fontes, logo, avatar, ícones, brand kit, kit do site
 ├── referencias/     mural.md (links), análises e mídia só desta marca
 ├── modelos/         modelos de post e vídeo reutilizáveis
 ├── calendario.md    pilares, ritmo e plano de publicação
@@ -107,14 +107,14 @@ Tudo de uma marca mora numa pasta só, e toda peça segue o mesmo padrão (detal
 │   ├── copy.md      ganchos, texto da tela, legenda, hashtags, CTA
 │   ├── rascunhos/   lancamento-reels-v1.mp4, v2...
 │   └── final/       lancamento-reels.mp4, lancamento-reels-legenda.txt  (só o aprovado)
-├── posts/  carrosseis/  stories/  videos/
+├── posts/  carrosseis/  stories/  videos/  sites/
 ```
 
 | Comando (da raiz do estúdio) | Faz |
 |---|---|
 | `uv run scripts/peca.py marca "Café do Zé"` | cria a pasta da marca a partir do modelo |
 | `uv run scripts/peca.py renomear "Café do Zé Ltda"` | troca o nome da marca e atualiza os caminhos |
-| `uv run scripts/peca.py nova reels "Lançamento"` | cria a peça com as pastas certas (`reels`, `videos`, `stories`, `posts`, `carrosseis`) |
+| `uv run scripts/peca.py nova reels "Lançamento"` | cria a peça com as pastas certas (`reels`, `videos`, `stories`, `posts`, `carrosseis`, `sites`) |
 | `uv run scripts/peca.py rascunho <peça> mp4` | diz o nome do próximo rascunho (`--extra legenda` para legenda, capa, miniatura) |
 | `uv run scripts/peca.py aprovar <rascunho>` | copia para `final/` com o nome limpo e anota na ficha da peça |
 | `uv run scripts/peca.py lista` | mostra as marcas e as peças |
@@ -122,7 +122,7 @@ Tudo de uma marca mora numa pasta só, e toda peça segue o mesmo padrão (detal
 ## Referências e estilos (`03-referencias/`)
 
 - **Mural de links:** salve Reels, vídeos, imagens, perfis e sites em `03-referencias/mural.md` (ou no mural da marca), com o que chamou atenção. `uv run scripts/referencias.py mural --baixar` baixa os vídeos e imagens novos e `capturar <url>` tira a tela de um site.
-- **Fichas de estilo:** `03-referencias/estilos/` descreve 16 linguagens visuais (como reconhecer, paleta, fontes gratuitas, movimento, som, quando usar e como fazer no estúdio).
+- **Fichas de estilo:** `03-referencias/estilos/` descreve 27 linguagens visuais (como reconhecer, paleta, fontes gratuitas, movimento, som, quando usar e como fazer no estúdio).
 - **Pontapé inicial:** peça "começa pelas referências" e a IA analisa o mural, dá nome aos estilos e propõe 2 ou 3 direções visuais com uma prova de cada.
 
 ## Ferramentas de design (`scripts/design/`)
@@ -133,6 +133,9 @@ Os comandos Node rodam da raiz com `npm run <comando> --prefix scripts/design --
 |---|---|
 | Satori + resvg | Posts e telas de carrossel em PNG com a fonte, as cores (escolhidas pelo contraste), o estilo e o logo da marca, salvos em `rascunhos/` da peça (`npm run post -- --peca <peça> "Título" "apoio" --layout capa\|conteudo\|cta`) |
 | `logo.py` · `render.py` | Logo com o nome em curvas, versões de cidade, foto de perfil e folha de conceito · HTML em imagem nos tamanhos do estúdio |
+| `icones.py` | Põe ícones no traço da marca, confere o conjunto e gera a folha de prova |
+| `brandkit.py` | Monta o brand kit 3x3 com o logo, as cores, as fontes e os ícones da marca |
+| `sitekit.py` | Kit de design do site a partir da identidade: estilos, fontes e folha de componentes |
 | DiceBear | Avatares em SVG para rascunho, em `identidade/avatar/` (`npm run avatar`) |
 | Style Dictionary | Exporta cores e fontes da marca para CSS/JSON, usados por posts e vídeos (`npm run tokens`) |
 | SVGO | Otimiza os SVGs de `identidade/logo/` (`npm run svg`) |
@@ -149,7 +152,7 @@ A IA roda o instalador no roteiro 2, mas ele também pode ser rodado à mão:
 - Windows: `powershell -ExecutionPolicy Bypass -File setup\instalar-windows.ps1`
 - Mac: `bash setup/instalar-mac.sh`
 
-Opções: `-AppsDesign` / `--apps-design` (Figma e Krita), `-Leve` / `--leve` (sem IA de áudio), `-SemEffectCraft` / `--sem-effectcraft`, `-SemIAs` / `--sem-ias`. Rodar de novo é seguro: só instala o que falta. O DaVinci Resolve (edição manual, grátis) é baixado à mão no site da Blackmagic.
+Opções: `-AppsDesign` / `--apps-design` (Figma e Krita), `-Leve` / `--leve` (sem IA de áudio), `-SemEffectCraft` / `--sem-effectcraft`, `-SemIAs` / `--sem-ias`, `-SemCodex` (só Windows). Rodar de novo é seguro: só instala o que falta. O DaVinci Resolve (edição manual, grátis) é baixado à mão no site da Blackmagic.
 
 Para conferir o que está instalado: `uv run setup/conferir.py`.
 

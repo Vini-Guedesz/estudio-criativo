@@ -7,7 +7,7 @@ description: Regras de UI/UX para telas recriadas dentro de vídeos (app, site, 
 
 > Data: 2026-10-22 · Tipo: guia · Status: vigente
 
-**Resumo:** a tela "cara" é o que torna o motion crível. Esta skill reúne regras universais de interface (hierarquia, espaço, tipografia, cor, estados) e o que muda quando a tela vai para um vídeo: legível no celular, recriada em camadas, cada peça animável. Serve também para página simples (landing, link na bio). Números e exemplos em [references/regras-detalhadas.md](references/regras-detalhadas.md).
+**Resumo:** a tela "cara" é o que torna o motion crível. Esta skill reúne regras universais de interface (hierarquia, espaço, tipografia, cor, estados) e o que muda quando a tela vai para um vídeo: legível no celular, recriada em camadas, cada peça animável. Serve também para página simples (link na bio). Site ou landing page de marca: comece pela [design-de-site](../design-de-site/SKILL.md), que usa as regras da seção 3. Números e exemplos em [references/regras-detalhadas.md](references/regras-detalhadas.md).
 
 Duas formas de uso:
 

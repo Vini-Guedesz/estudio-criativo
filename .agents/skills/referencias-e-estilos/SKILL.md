@@ -75,6 +75,7 @@ Proponha **2 ou 3 direções** diferentes de verdade. Cada uma com:
 - **Nome** e uma frase de conceito.
 - **Estilo:** dominante + apoio (ex.: clean tech com botões neobrutalistas).
 - **Paleta** (hex), **fontes** (gratuitas), **forma** (cantos, contorno, sombra), **movimento** e **som**.
+- **Para marca:** tipo de logo, jeito dos ícones ([tabela por estilo](../icones-de-marca/references/icones-por-estilo.md)) e padrão, com o porquê ligado ao briefing.
 - **As referências do mural** que sustentam a direção.
 - **Prova visual:** a mesma cena em cada direção para comparar com justiça. Para marca: um post e uma capa de Reels. Para vídeo: os mesmos 3 quadros do gancho e do corpo (o `video-do-zero` pede isso na etapa 6). Gere com o `npm run post --prefix scripts/design -- --estilo <ficha>`, com um HTML por direção renderizado por `uv run scripts/design/render.py <html> --tamanho post|reels --saida <png>`, ou com IA de imagem. Abra cada imagem e confira antes de mostrar. Provas de marca ficam em `04-marcas/<marca>/identidade/direcoes/`; provas de peça, em `revisao/` da peça.
 

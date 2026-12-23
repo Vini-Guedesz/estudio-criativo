@@ -6,7 +6,7 @@ sempre com rascunhos/ e final/. O padrão completo está em 04-marcas/_LEIA.md.
 Uso (da raiz do estúdio):
     uv run scripts/peca.py marca "Nome da Marca"            cria 04-marcas/nome-da-marca/ a partir do modelo
     uv run scripts/peca.py renomear "Nome Novo"             troca o nome da marca (pasta e caminhos nos documentos)
-    uv run scripts/peca.py nova reels "Lançamento"          cria a peça (tipos: reels, videos, stories, posts, carrosseis)
+    uv run scripts/peca.py nova reels "Lançamento"          cria a peça (tipos: reels, videos, stories, posts, carrosseis, sites)
     uv run scripts/peca.py rascunho <peça> mp4              diz o caminho do próximo rascunho (v1, v2...)
     uv run scripts/peca.py rascunho <peça> txt --extra legenda   idem para a legenda, a capa, a miniatura...
     uv run scripts/peca.py aprovar <rascunho>               copia para final/ com o nome limpo e anota no README
@@ -92,7 +92,7 @@ def cmd_nova(a):
     if pasta.exists():
         sys.exit(f"erro: {rel(pasta)} já existe")
     video = TIPOS[t][1]
-    for d in PASTAS_PECA + (PASTAS_VIDEO if video else []):
+    for d in PASTAS_PECA + (PASTAS_VIDEO if video else []) + (["paginas"] if t == "sites" else []):
         (pasta / d).mkdir(parents=True)
     ficha = (MODELO_PECA.read_text(encoding="utf-8").replace("Título da peça", tema)
              .replace("AAAA-MM-DD", data).replace("TIPO-DA-PECA", t))
@@ -157,7 +157,7 @@ def main():
     s.add_argument("nome", nargs="+", help="o nome novo")
     s.add_argument("--marca", help="a marca atual (com uma marca só, não precisa)")
     s.set_defaults(f=cmd_renomear)
-    s = sub.add_parser("nova", help="cria uma peça (reels, videos, stories, posts, carrosseis)")
+    s = sub.add_parser("nova", help="cria uma peça (reels, videos, stories, posts, carrosseis, sites)")
     s.add_argument("tipo")
     s.add_argument("tema", nargs="+")
     s.add_argument("--marca")

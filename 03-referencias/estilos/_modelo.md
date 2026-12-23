@@ -26,6 +26,10 @@ Fontes gratuitas (Google Fonts) que funcionam no estilo, e como usar (tamanho, p
 
 Grid, cantos, contorno, sombra, espaço vazio, textura, tipo de imagem.
 
+## Na identidade visual
+
+Que tipo de logo, ícone (contorno ou preenchido, traço, cantos) e padrão o estilo pede.
+
 ## Movimento
 
 Como as coisas entram, saem e se movem. Ritmo, curva, transições típicas. Quando o estilo pede um número diferente do `06-metodo/regras.md`, diga aqui e anote no projeto.

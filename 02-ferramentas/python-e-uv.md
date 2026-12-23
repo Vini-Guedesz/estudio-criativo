@@ -25,3 +25,5 @@
 
 - **Pegadinhas:** biblioteca nova entra no `pyproject.toml` e depois `uv sync`; nunca `pip install` solto. Sem placa NVIDIA, a separação de voz é lenta: no teste de 22/10/2026, numa máquina de 4 núcleos, 15 s de música levaram ~3 min. Separe só o trecho que vai usar, não a música inteira. Com placa NVIDIA, leva segundos. O primeiro uso baixa o modelo (~1,5 GB) e o de batidas (pequeno); depois ficam guardados.
 - **Log:**
+  - 2026-12-23: bibliotecas atualizadas (yt-dlp 2026.12.12, Playwright 1.66.1, OpenCV 5.1, vtracer 1.0, rembg 2.0.91, a mais nova para Python 3.11). uv 0.14.0 e Python 3.11.18. O vtracer 1.0 trocou `convert_image_to_svg_py` por `convert_file`; o `vetorizar.py` já usa o novo.
+  - Dentro do app Claude no Windows, `uv python install` falha porque o app isola o `%APPDATA%`. Rode `uv` no painel Terminal ou num PowerShell comum.

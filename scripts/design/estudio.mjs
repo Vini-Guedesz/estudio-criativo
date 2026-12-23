@@ -22,7 +22,7 @@ export const MARCAS = join(RAIZ, '04-marcas');
 // Pasta de onde o comando foi chamado (o npm muda para scripts/design; INIT_CWD guarda a original).
 const ORIGEM = process.env.INIT_CWD || process.cwd();
 
-export const TIPOS = { reels: 'reels', videos: 'video', stories: 'story', posts: 'post', carrosseis: 'carrossel' };
+export const TIPOS = { reels: 'reels', videos: 'video', stories: 'story', posts: 'post', carrosseis: 'carrossel', sites: 'site' };
 
 // 'Lançamento da Coleção!' → 'lancamento-da-colecao' (igual ao slug() do Python)
 export const slug = (t) => String(t).normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

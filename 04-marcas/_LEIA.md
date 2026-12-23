@@ -22,14 +22,18 @@
     │   │   └── saida/             ← marca.css e marca.json gerados (npm run tokens)
     │   ├── direcoes/              ← provas das direções visuais propostas (post e capa de Reels de cada uma)
     │   ├── logo/                  ← SVG mestre e PNGs; logo/conceitos/ guarda as rodadas; logo/otimizado/ sai do npm run svg
-    │   └── avatar/
+    │   ├── avatar/
+│   ├── icones/                ← conjunto de ícones em SVG e ICONES.md (skill icones-de-marca)
+│   ├── brand-kit/             ← prancha que apresenta a identidade pronta (skill brand-kit)
+│   └── site/                  ← kit de design do site: kit.css, fontes e folha, gerados pelo sitekit.py
     ├── referencias/               ← referências só desta marca: mural.md (links), analises/ e a mídia por categoria
     ├── modelos/                   ← modelos reutilizáveis: post, abertura, vinheta, lower third
     ├── reels/                     ← vídeo vertical curto
     ├── videos/                    ← vídeo longo (YouTube etc.)
     ├── stories/
     ├── posts/                     ← post único do feed
-    └── carrosseis/
+    ├── carrosseis/
+    └── sites/                     ← design de site e landing page (skill design-de-site)
 ```
 
 ## Toda peça, sempre igual
@@ -50,7 +54,7 @@ Uma pasta por peça, dentro do tipo dela: `04-marcas/<marca>/<tipo>/AAAA-MM-DD-t
 └── final/          ← só o que foi aprovado, pronto para publicar
 ```
 
-Post e carrossel recebem só `README.md`, `copy.md`, `referencias/`, `assets/`, `rascunhos/` e `final/`.
+Post e carrossel recebem só `README.md`, `copy.md`, `referencias/`, `assets/`, `rascunhos/` e `final/`. Site recebe o mesmo, mais `paginas/` (o HTML de cada página).
 
 ## Nomes dos arquivos
 
@@ -59,10 +63,11 @@ Post e carrossel recebem só `README.md`, `copy.md`, `referencias/`, `assets/`, 
 | `rascunhos/` | `<tema>-<tipo>-v<N>.<ext>` | `lancamento-reels-v3.mp4` |
 | `rascunhos/` (carrossel) | `<tema>-carrossel-v<N>-<tela>.png` | `5-erros-carrossel-v2-01.png` |
 | `rascunhos/` (extras) | `<tema>-<tipo>-<extra>-v<N>.<ext>` | `lancamento-reels-legenda-v2.txt`, `lancamento-reels-capa-v1.png` |
+| `rascunhos/` (site) | `<tema>-site-<página>-<aparelho>-v<N>.png` | `institucional-site-inicial-celular-v2.png` |
 | `final/` | `<tema>-<tipo>.<ext>` | `lancamento-reels.mp4`, `5-erros-carrossel-01.png` |
 | `final/` (extras) | `<tema>-<tipo>-<extra>.<ext>` | `lancamento-reels-capa.png`, `lancamento-reels-legenda.txt` (texto do post), `lancamento-reels-legendas.srt` (legendas do vídeo) |
 
-O tipo no nome do arquivo vai no singular: `reels`, `video`, `story`, `post`, `carrossel`. Nada de `post-1729876543.png`, `final2.mp4` ou `render-novo.mp4`.
+O tipo no nome do arquivo vai no singular: `reels`, `video`, `story`, `post`, `carrossel`, `site`. Nada de `post-1729876543.png`, `final2.mp4` ou `render-novo.mp4`.
 
 ## Comandos
 
@@ -72,7 +77,7 @@ Todos rodam da raiz do estúdio.
 |---|---|
 | `uv run scripts/peca.py marca "Nome da Marca"` | cria `04-marcas/nome-da-marca/` a partir do modelo |
 | `uv run scripts/peca.py renomear "Nome Novo"` | troca o nome da marca (pasta, caminhos nos documentos e título da ficha) |
-| `uv run scripts/peca.py nova reels "Lançamento"` | cria a peça com as pastas certas (tipos: `reels`, `videos`, `stories`, `posts`, `carrosseis`) |
+| `uv run scripts/peca.py nova reels "Lançamento"` | cria a peça com as pastas certas (tipos: `reels`, `videos`, `stories`, `posts`, `carrosseis`, `sites`) |
 | `uv run scripts/peca.py rascunho <peça> mp4` | diz o caminho do próximo rascunho: renderize direto nele. `--extra legenda` (ou `capa`, `miniatura`) para os complementares, com versão própria |
 | `uv run scripts/peca.py aprovar <rascunho>` | copia para `final/` com o nome limpo e anota em "Entregas" no README da peça |
 | `uv run scripts/peca.py lista` | mostra as marcas e as peças |

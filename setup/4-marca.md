@@ -59,8 +59,11 @@ Com o briefing pronto, escreva `04-marcas/<marca>/identidade/plataforma.md` com:
 ### 5. Primeiras peças (se a pessoa quiser agora)
 
 - **Logo:** gere de 3 a 5 conceitos em SVG (código, Inkscape ou EffectCraft), cada um com a ideia em uma frase. Desenho à mão ou imagem de IA → `uv run scripts/design/vetorizar.py`. Conceitos em `identidade/logo/conceitos/`, uma folha por conceito com `uv run scripts/design/logo.py folha <simbolo.svg> --saida <png> --titulo "..." --ideia "..."` (símbolo, versão horizontal, foto de perfil, 64/32/20 px, versão com nome de cidade e negativo). No escolhido, `logo.py montar` gera cada versão com o nome em curvas (`--cidade` para a da cidade) e `logo.py perfil` a foto de perfil. Texto do logo final convertido em curvas. Versões finais em `04-marcas/<marca>/identidade/logo/` (horizontal, símbolo, monocromática, fundo claro e escuro) e `npm run svg --prefix scripts/design -- --marca <marca>` para otimizar.
+- **Ícones:** siga a skill `icones-de-marca`: especificação em `icone` no `marca.json`, três ícones de prova, aprovação e só então o conjunto em `identidade/icones/`, conferido com `uv run scripts/design/icones.py conferir`.
 - **Avatar:** DiceBear para rascunho (`npm run avatar --prefix scripts/design -- "semente" notionists --marca <marca>`), ilustração no Krita, 3D no Blender ou foto com `scripts/design/sem_fundo.py`. Final em `04-marcas/<marca>/identidade/avatar/`.
 - **Post:** crie a peça (`uv run scripts/peca.py nova post "tema" --marca <marca>`) e gere com `npm run post --prefix scripts/design -- --peca <peça> "título" "apoio"` (layouts `capa`, `conteudo` e `cta`; ele lê fonte, cores, estilo e logo da marca). Confira a imagem antes de mostrar. O PNG vai para `rascunhos/` da peça, e o aprovado vai para `final/` com `uv run scripts/peca.py aprovar <arquivo>`. Modelos reutilizáveis ficam em `04-marcas/<marca>/modelos/`.
+- **Brand kit:** com logo e cores aprovados (e os ícones, se houver), monte a prancha da identidade com a skill `brand-kit`.
+- **Site:** com o brand kit aprovado, a skill `design-de-site` gera o kit de design do site e desenha as páginas.
 - **Vídeo:** HyperFrames e Remotion leem `04-marcas/<marca>/identidade/design-tokens/saida/marca.css`.
 
 Mostre cada peça (abra a imagem), peça a escolha e só então siga.

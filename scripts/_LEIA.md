@@ -12,7 +12,7 @@ O padrão completo está em [04-marcas/_LEIA.md](../04-marcas/_LEIA.md).
 |---|---|
 | `uv run scripts/peca.py marca "Nome"` | cria `04-marcas/<marca>/` a partir do modelo |
 | `uv run scripts/peca.py renomear "Nome novo"` | troca o nome da marca: pasta, caminhos nos documentos e título da ficha |
-| `uv run scripts/peca.py nova <tipo> "tema"` | cria a peça (`reels`, `videos`, `stories`, `posts`, `carrosseis`) com as pastas certas |
+| `uv run scripts/peca.py nova <tipo> "tema"` | cria a peça (`reels`, `videos`, `stories`, `posts`, `carrosseis`, `sites`) com as pastas certas |
 | `uv run scripts/peca.py rascunho <peça> <ext>` | caminho do próximo rascunho (`tema-reels-v2.mp4`): renderize direto nele |
 | `uv run scripts/peca.py aprovar <rascunho>` | copia para `final/` com o nome limpo e anota no README da peça |
 | `uv run scripts/peca.py lista` | marcas e peças |
@@ -30,7 +30,12 @@ Rodam da raiz. Os Node leem as cores e fontes de `04-marcas/<marca>/identidade/d
 | `uv run scripts/design/logo.py montar <simbolo.svg> --saida <svg>` | símbolo + nome da marca em curvas, na fonte da marca (`--cidade "Nome"` para a versão da cidade) |
 | `uv run scripts/design/logo.py folha <simbolo.svg> --saida <png>` | folha de um conceito de logo: grande, horizontal, cidade, perfil, 64/32/20 px e negativo |
 | `uv run scripts/design/logo.py perfil <simbolo.svg> --saida <png>` | foto de perfil 1080x1080 |
-| `uv run scripts/design/render.py <arquivo.html> --tamanho post\|reels\|LxA --saida <png>` | HTML em imagem (provas de direção, telas), esperando as fontes |
+| `uv run scripts/design/icones.py adaptar <svg ou pasta>` | põe ícones no traço, ponta, junção e cor da marca, em `identidade/icones/` |
+| `uv run scripts/design/icones.py conferir` | aponta ícones fora da especificação (`icone` no `marca.json`) |
+| `uv run scripts/design/icones.py folha --saida <png\|html>` | todos os ícones em 96, 48, 24 e 16 px, em três fundos |
+| `uv run scripts/design/brandkit.py --frase "..." --imagem <foto>` | brand kit: prancha 3x3 com logo, cores, fontes e ícones reais, em `identidade/brand-kit/` |
+| `uv run scripts/design/sitekit.py` | kit de design do site em `identidade/site/`: `kit.css`, fontes e folha, a partir do `marca.json`, do logo e dos ícones |
+| `uv run scripts/design/render.py <arquivo.html> --tamanho post\|reels\|desktop\|celular\|LxA --saida <png>` | HTML em imagem (provas de direção, telas), esperando as fontes. `--pagina-inteira` para site |
 | `uv run scripts/design/vetorizar.py logo.png` | PNG → SVG (vtracer), ao lado do original. `--pb` para preto e branco |
 | `uv run scripts/design/paleta.py ref.jpg` | paleta de uma referência + contraste |
 | `uv run scripts/design/sem_fundo.py foto.jpg` | remove o fundo (rembg), ao lado do original; `birefnet-general` como 2º argumento para recorte fino |

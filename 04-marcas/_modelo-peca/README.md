@@ -13,7 +13,7 @@
 
 ## Checklist
 
-Vídeo (reels, videos, stories): as etapas do [video-do-zero](../../../../06-metodo/video-do-zero.md). Post e carrossel: use só 1, 5, 6, 9 e 10.
+Vídeo (reels, videos, stories): as etapas do [video-do-zero](../../../../06-metodo/video-do-zero.md). Post e carrossel: use só 1, 5, 6, 9 e 10. Site: use os mesmos e siga as etapas da skill `design-de-site`.
 
 - [ ] 1. Ideia e critério de pronto
 - [ ] 2. Roteiro enxuto (IA) → texto final (dono)

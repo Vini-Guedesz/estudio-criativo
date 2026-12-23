@@ -9,4 +9,4 @@
 - **Credenciais:** nenhuma.
 - **Comandos mais usados:** `photocraft-cli convert entrada.png saida.psd` · `photocraft-cli info arquivo.psd` · `photocraft-cli batch --actions acoes.atn --in pasta --out saida`
 - **Pegadinhas:** alpha; sem preenchimento generativo por IA; tipografia fraca (texto de post: preferir Figma ou `npm run post`). Para atualizar: apagar a pasta do PhotoCraft e rodar o instalador de novo.
-- **Log:** 2026-10-24, instalado v0.15.1, teste de conversão PNG→PSD ok. 2026-10-24, `.mcp.json` apontado para a pasta renomeada `estudio-criativo`.
+- **Log:** 2026-12-23, v0.24.6 instalado pelo instalador, junto com o Inkscape 1.4.4. 2026-10-24, instalado v0.15.1, teste de conversão PNG→PSD ok. 2026-10-24, `.mcp.json` apontado para a pasta renomeada `estudio-criativo`.

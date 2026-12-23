@@ -1,0 +1,1 @@
+- 23/12 — [Atualização do estúdio: ícones, estilos, brand kit, design de site e bibliotecas](2026-12-23-atualizacao-do-estudio.md)

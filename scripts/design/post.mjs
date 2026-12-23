@@ -47,9 +47,10 @@ function textoSobre(fundo, candidatas, minimo = 4.5) {
 // ---------- estilo: a ficha vira um dos modelos de post ----------
 const MODELO_DO_ESTILO = {
   'clean-tech': 'limpo', glassmorfismo: 'limpo', 'flat-ilustrado': 'limpo', '3d-clay': 'limpo', doodle: 'limpo', colagem: 'limpo',
-  neobrutalismo: 'bloco', memphis: 'bloco', 'pixel-art': 'bloco',
-  'minimalismo-suico': 'grade', 'tipografia-cinetica': 'grade', risografia: 'grade',
-  'luxo-escuro': 'escuro', synthwave: 'escuro', y2k: 'escuro', 'vhs-lofi': 'escuro',
+  'organico-botanico': 'limpo', japandi: 'limpo', 'gradiente-aurora': 'limpo',
+  neobrutalismo: 'bloco', memphis: 'bloco', 'pixel-art': 'bloco', cordel: 'bloco', 'retro-70': 'bloco', 'mascote-retro': 'bloco', 'punk-zine': 'bloco',
+  'minimalismo-suico': 'grade', 'tipografia-cinetica': 'grade', risografia: 'grade', bauhaus: 'grade', editorial: 'grade', 'emblema-vintage': 'grade',
+  'luxo-escuro': 'escuro', synthwave: 'escuro', y2k: 'escuro', 'vhs-lofi': 'escuro', 'art-deco': 'escuro',
 };
 const estilo = slug(opcoes.estilo || marca.estilo?.value || 'clean-tech');
 const modelo = MODELO_DO_ESTILO[estilo];
@@ -74,8 +75,10 @@ const famTexto = marca.fonte?.texto?.value || famTitulo;
 const fontes = [];
 for (const [fam, pesos, nome] of [[famTitulo, [800, 700], 'Titulo'], [famTexto, [400, 600], 'Texto']]) {
   for (const p of pesos) {
-    const dado = carregaFonte(fam, p) || carregaFonte('Inter', p >= 700 ? 800 : 400);
-    if (!carregaFonte(fam, p) && p === pesos[0]) console.log(`aviso: fonte "${fam}" (peso ${p}) não instalada; usando Inter. Instale: npm install @fontsource/${slug(fam)} --prefix scripts/design`);
+    // fonte de título com um peso só (Limelight, Shrikhand...): usa o 400 dela em vez de trocar pela Inter
+    const daMarca = carregaFonte(fam, p) || carregaFonte(fam, 400);
+    const dado = daMarca || carregaFonte('Inter', p >= 700 ? 800 : 400);
+    if (!daMarca && p === pesos[0]) console.log(`aviso: fonte "${fam}" (peso ${p}) não instalada; usando Inter. Instale: npm install @fontsource/${slug(fam)} --prefix scripts/design`);
     fontes.push({ name: nome, data: dado, weight: p, style: 'normal' });
   }
 }

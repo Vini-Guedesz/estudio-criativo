@@ -173,7 +173,7 @@ mural = RAIZ / "03-referencias" / "mural.md"
 item("Referências", "Mural de links", mural.exists(), "03-referencias/mural.md" if mural.exists() else "falta o 03-referencias/mural.md do modelo")
 fichas = [f for f in (RAIZ / "03-referencias" / "estilos").glob("*.md") if not f.name.startswith("_")]
 item("Referências", "Fichas de estilo", bool(fichas), f"{len(fichas)} fichas" if fichas else "falta a pasta 03-referencias/estilos do modelo")
-for nome_skill in ("copy-redes", "redes-sociais", "referencias-e-estilos"):
+for nome_skill in ("copy-redes", "redes-sociais", "referencias-e-estilos", "icones-de-marca", "brand-kit", "design-de-site"):
     achou = (RAIZ / ".agents" / "skills" / nome_skill / "SKILL.md").exists()
     item("Referências", f"Skill {nome_skill}", achou, "ok" if achou else "falta em .agents/skills")
 

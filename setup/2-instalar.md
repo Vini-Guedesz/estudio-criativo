@@ -34,7 +34,7 @@ Os instaladores fazem tudo em sequência e pulam o que já existe. Rode o instal
 - Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File setup\instalar-windows.ps1`
 - Mac (Terminal): `bash setup/instalar-mac.sh` (o Homebrew pede a senha do Mac uma vez; peça para a pessoa digitar)
 
-Opções: `-AppsDesign` / `--apps-design` (Figma e Krita), `-Leve` / `--leve` (sem IA de áudio, para computador fraco ou internet lenta), `-SemEffectCraft` / `--sem-effectcraft`, `-SemIAs` / `--sem-ias`.
+Opções: `-AppsDesign` / `--apps-design` (Figma e Krita), `-Leve` / `--leve` (sem IA de áudio, para computador fraco ou internet lenta), `-SemEffectCraft` / `--sem-effectcraft`, `-SemIAs` / `--sem-ias`, `-SemCodex` (só no Windows: instala o Claude Code, mas não o Codex).
 
 O que cada etapa faz:
 

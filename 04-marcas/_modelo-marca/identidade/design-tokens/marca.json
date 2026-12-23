@@ -35,6 +35,21 @@
       "value": "Inter"
     }
   },
+  "icone": {
+    "grade": {
+      "value": "24",
+      "comment": "especificação dos ícones da marca (skill icones-de-marca)"
+    },
+    "traco": {
+      "value": "2"
+    },
+    "ponta": {
+      "value": "round"
+    },
+    "juncao": {
+      "value": "round"
+    }
+  },
   "raio": {
     "padrao": {
       "value": "24px"

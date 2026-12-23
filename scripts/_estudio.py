@@ -30,9 +30,10 @@ TIPOS = {
     "stories": ("story", True),
     "posts": ("post", False),
     "carrosseis": ("carrossel", False),
+    "sites": ("site", False),
 }
 APELIDOS = {"reel": "reels", "video": "videos", "story": "stories", "post": "posts",
-            "carrossel": "carrosseis", "carousel": "carrosseis"}
+            "carrossel": "carrosseis", "carousel": "carrosseis", "site": "sites"}
 PASTAS_PECA = ["referencias", "assets", "rascunhos", "final"]
 PASTAS_VIDEO = ["audio", "motor", "revisao"]
 
@@ -140,6 +141,8 @@ def fonte_da_marca(pasta_marca: Path, papel: str = "titulo", peso: int = 800) ->
     familia = tokens.get("fonte", {}).get(papel, {}).get("value", "Inter")
     s = slug(familia)
     arq = RAIZ / "scripts" / "design" / "node_modules" / "@fontsource" / s / "files" / f"{s}-latin-{peso}-normal.woff"
+    if not arq.exists():  # fonte de um peso só (Limelight, Shrikhand...): vale o 400
+        arq = arq.with_name(f"{s}-latin-400-normal.woff")
     if not arq.exists():
         raise SystemExit(f"erro: a fonte \"{familia}\" (peso {peso}) não está instalada. "
                          f"Instale: npm install @fontsource/{s} --prefix scripts/design")

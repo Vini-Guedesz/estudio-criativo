@@ -20,6 +20,9 @@ Antes de produzir qualquer peça, a IA escolhe a ferramenta por esta tabela e di
 | Post e carrossel com a identidade da marca, em série | gerador de post (`npm run post --prefix scripts/design`) | lê fonte, cores, estilo e logo da marca; regera igual em segundos |
 | Prova de direção, layout especial, mockup de tela | HTML + `scripts/design/render.py` (tela de app: skill `ui-para-video`) | controle total do layout; o mesmo HTML depois vira animação |
 | Logo: símbolo, nome em curvas, versões | SVG + `scripts/design/logo.py`; acabamento de curvas no **Inkscape** | vetor limpo, sem depender da fonte instalada |
+| Ícones da marca, favicon, ícone de app | SVG + `scripts/design/icones.py` (skill `icones-de-marca`); acabamento no **Inkscape** | mesmo traço em todos, conferido por script |
+| Brand kit: a identidade inteira numa prancha | `scripts/design/brandkit.py` (skill `brand-kit`) | usa o logo, as cores e os ícones aprovados, sem a IA redesenhar nada |
+| Design de site ou landing page | `scripts/design/sitekit.py` + HTML + `render.py --pagina-inteira` (skill `design-de-site`) | parte da identidade aprovada e sai em computador e celular |
 | Foto: retoque, recorte fino, cor, mockup com foto, abrir ou salvar `.psd` | **PhotoCraft** (recorte rápido: `scripts/design/sem_fundo.py`) | edição de imagem de verdade, em camadas |
 | Ilustração ou pintura feita à mão | **Krita** (opcional, `-AppsDesign`) | pincel e camadas |
 | Vídeo de tela, texto animado, legenda, peças em série | **HyperFrames** ou **Remotion** | fiel ao HTML aprovado; trocar texto e gerar outra versão é trivial |

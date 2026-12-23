@@ -13,4 +13,5 @@
 
 ## Instalação neste PC
 
+- **2026-12-23:** v0.27.0 em `%LOCALAPPDATA%\Programs\EffectCraft`, MCP registrado só no Claude Code (`-SemCodex`).
 - **2026-10-24:** zip portátil v0.16.0 em `%LOCALAPPDATA%\Programs\EffectCraft\effectcraft-0.16.0-windows-x64-portable\`, atalho no Menu Iniciar. MCP `effectcraft` registrado no Claude Code e no Codex (escopo do usuário, como faz o instalador). Para atualizar: baixar o zip novo e rodar o instalador de novo.

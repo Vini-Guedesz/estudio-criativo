@@ -9,6 +9,8 @@ description: Texto de redes sociais de uma marca do estúdio - gancho, legenda, 
 
 **Resumo:** como o estúdio escreve gancho, legenda, carrossel, roteiro curto, stories, CTA, bio e slogan, sempre na voz da marca e com o texto final aprovado pelo dono. O texto de cada peça fica no `copy.md` dela. Os modelos estão em [references/estruturas.md](references/estruturas.md), os ganchos em [references/ganchos.md](references/ganchos.md) e o guia de voz em [references/voz-da-marca.md](references/voz-da-marca.md).
 
+> Texto de site ou landing page: mesma voz e mesmas regras, com a estrutura das páginas definida na [design-de-site](../design-de-site/SKILL.md).
+
 ## Antes de escrever
 
 1. **Leia a marca.** `04-marcas/<marca>/identidade/briefing.md` (público, dores, palavras proibidas) e `identidade/plataforma.md` (voz, faça / não faça, pilares). Se não houver plataforma, monte o guia de voz primeiro ([references/voz-da-marca.md](references/voz-da-marca.md)).

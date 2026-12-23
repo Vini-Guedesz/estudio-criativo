@@ -4,11 +4,13 @@
 #   powershell -ExecutionPolicy Bypass -File setup\instalar-windows.ps1 -Leve      (sem a IA de áudio)
 #   ... -SemEffectCraft   pula o EffectCraft
 #   ... -SemIAs           não instala o Claude Code nem o Codex (já estão na máquina)
+#   ... -SemCodex         instala o Claude Code, mas não o Codex
 #   ... -AppsDesign       também instala Figma e Krita, e confere o DaVinci Resolve (download manual)
 param(
     [switch]$Leve,
     [switch]$SemEffectCraft,
     [switch]$SemIAs,
+    [switch]$SemCodex,
     [switch]$AppsDesign
 )
 
@@ -87,9 +89,22 @@ if ($SemIAs) {
         # processo separado: o instalador oficial usa 'exit' quando falha
         powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://claude.ai/install.ps1 | iex"
         Atualizar-Path
+        # O instalador oficial põe o programa em ~\.local\bin, mas nem sempre no PATH do usuário
+        $binClaude = Join-Path $HOME '.local\bin'
+        if (Test-Path (Join-Path $binClaude 'claude.exe')) {
+            $chave = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment', $true)
+            $atual = [string]$chave.GetValue('Path', '', 'DoNotExpandEnvironmentNames')  # sem expandir, para não estragar as %VARIAVEIS%
+            if (($atual -split ';') -notcontains $binClaude) {
+                $chave.SetValue('Path', ($atual.TrimEnd(';') + ';' + $binClaude).TrimStart(';'), 'ExpandString')
+                [Environment]::SetEnvironmentVariable('ESTUDIO_AVISO', $null, 'User')  # avisa o Windows que o PATH mudou
+            }
+            $chave.Close()
+            if (($env:Path -split ';') -notcontains $binClaude) { $env:Path += ";$binClaude" }
+        }
         if (Tem 'claude') { Ok "Claude Code instalado" } else { Aviso "Claude Code não respondeu (feche e abra o terminal)" }
     }
-    if (Tem 'codex') { Ok "Codex já instalado" }
+    if ($SemCodex) { Ok "Codex pulado (-SemCodex)" }
+    elseif (Tem 'codex') { Ok "Codex já instalado" }
     elseif (Tem 'npm') {
         Write-Host "   ... instalando Codex"
         npm install -g @openai/codex --silent 2>$null | Out-Null
@@ -116,6 +131,7 @@ if (-not (Tem 'uv')) {
 
 # 4. Skills ------------------------------------------------------------------
 Passo "4. Skills"
+$agentes = @(if ($SemCodex) { 'claude-code' } else { 'claude-code'; 'codex' })  # o @( ) mantém a lista com um item só
 $claudeSkills = Join-Path $Raiz '.claude\skills'
 if (-not (Test-Path $claudeSkills)) {
     New-Item -ItemType Directory -Force (Join-Path $Raiz '.claude') | Out-Null
@@ -135,14 +151,14 @@ if (Tem 'npx') {
         $marca = $pacotes[$p]
         if ((Test-Path "$HOME\.claude\skills\$marca") -or (Test-Path "$HOME\.agents\skills\$marca")) { Ok "$p já instalado"; continue }
         Write-Host "   ... $p"
-        npx -y skills add $p -g -y -s '*' -a claude-code codex 2>&1 | Out-Null
+        npx -y skills add $p -g -y -s '*' -a @agentes 2>&1 | Out-Null
         if ($LASTEXITCODE -eq 0) { Ok "$p" } else { Aviso "$p falhou (código $LASTEXITCODE)" }
     }
     # skills de design oficiais da Anthropic (só as de design, não o repositório inteiro)
     if ((Test-Path "$HOME\.claude\skills\canvas-design") -or (Test-Path "$HOME\.agents\skills\canvas-design")) { Ok "anthropics/skills (design) já instalado" }
     else {
         Write-Host "   ... anthropics/skills (canvas-design, brand-guidelines, theme-factory, algorithmic-art)"
-        npx -y skills add anthropics/skills -g -y -s canvas-design brand-guidelines theme-factory algorithmic-art -a claude-code codex 2>&1 | Out-Null
+        npx -y skills add anthropics/skills -g -y -s canvas-design brand-guidelines theme-factory algorithmic-art -a @agentes 2>&1 | Out-Null
         if ($LASTEXITCODE -eq 0) { Ok "skills de design" } else { Aviso "skills de design falharam (código $LASTEXITCODE)" }
     }
 } else { Aviso "npx não encontrado; skills externas ficam para a próxima rodada" }

@@ -26,7 +26,7 @@ dependencies = [
 [project.optional-dependencies]
 # Design e identidade visual: logo, paleta, avatar, posts (uv sync --extra cpu --extra design)
 design = [
-    "vtracer>=0.6",        # transforma imagem (PNG) em vetor (SVG): logo desenhado a mão vira vetor
+    "vtracer>=1.0",        # transforma imagem (PNG) em vetor (SVG): logo desenhado a mão vira vetor
     "rembg[cpu]>=2.0.60",  # remove o fundo de fotos e avatares
     "coloraide>=4.0",      # paletas, contraste e harmonia de cores da marca
     "colorthief>=0.2",     # extrai a paleta de uma referência (print, foto)

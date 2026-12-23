@@ -6,6 +6,6 @@ import vtracer
 
 entrada = Path(sys.argv[1])
 saida = entrada.with_suffix(".svg")
-modo = "binary" if "--pb" in sys.argv else "color"
-vtracer.convert_image_to_svg_py(str(entrada), str(saida), colormode=modo, mode="spline", filter_speckle=4)
+modo = "bw" if "--pb" in sys.argv else "color-cluster"
+vtracer.convert_file(str(entrada), str(saida), vtracer.Config(clustering=modo, mode="spline", filter_speckle=4))
 print(f"Vetor salvo em {saida}")
